@@ -22,7 +22,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('devstudio-theme') as Theme | null;
+    const stored = localStorage.getItem('mvpdaddy-theme') as Theme | null;
     if (stored) {
       setTheme(stored);
     } else {
@@ -34,7 +34,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (mounted) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('devstudio-theme', theme);
+      localStorage.setItem('mvpdaddy-theme', theme);
     }
   }, [theme, mounted]);
 
@@ -49,7 +49,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
         dangerouslySetInnerHTML={{
           __html: `
             (function() {
-              var t = localStorage.getItem('devstudio-theme');
+              var t = localStorage.getItem('mvpdaddy-theme');
               if (!t) t = 'light';
               document.documentElement.setAttribute('data-theme', t);
             })();

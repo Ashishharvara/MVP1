@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{
             __html: `
                (function() {
-                 var t = localStorage.getItem('devstudio-theme');
+                 var t = localStorage.getItem('mvpdaddy-theme');
                  if (!t) t = 'light';
                  document.documentElement.setAttribute('data-theme', t);
                })();
