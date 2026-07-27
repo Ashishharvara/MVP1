@@ -18,40 +18,36 @@ const services = [
   {
     titleTop: 'Product Strategy',
     titleBottom: '& Roadmapping',
-    description: 'Clarifying the problem, defining user journeys, deciding what to build first, and helping to define GTM.',
-    tags: ['Problem Definition', 'User Journeys', 'MVP Scope', 'GTM Strategy'],
+    description: 'Defining user journeys, scoping core features, and creating clear execution roadmaps.',
     image: '/magnifying-glass.png',
-    imagePos: { bottom: '-2%', right: '-2%', width: '55%', height: '55%' },
-    imageScale: 1.35,
+    imagePos: { bottom: '-2%', right: '-2%', width: '48%', height: '48%' },
+    imageScale: 1.2,
     link: '#contact'
   },
   {
     titleTop: 'UX / UI',
     titleBottom: 'Design',
-    description: 'Creating intuitive, high-fidelity designs, user research, wireframes, design systems & micro-interactions.',
-    tags: ['User Research', 'Wireframing', 'Interactive Prototypes', 'Design Systems'],
+    description: 'Designing intuitive interfaces, high-fidelity wireframes, and interactive design systems.',
     image: '/ui-ux-3d.png',
-    imagePos: { bottom: '0%', right: '-2%', width: '58%', height: '58%' },
-    imageScale: 1.1,
+    imagePos: { bottom: '-2%', right: '-2%', width: '50%', height: '50%' },
+    imageScale: 1.05,
     link: '#contact'
   },
   {
     titleTop: 'MVP & Full-Stack',
     titleBottom: 'Development',
-    description: 'Shipping a solid V1 in weeks; scalable architecture, clean code, and rapid iteration based on real feedback.',
-    tags: ['Fast V1 Delivery', 'Scalable Code', 'Web & Mobile Apps', 'Rapid Iterations'],
+    description: 'Building & shipping solid V1 web & mobile apps fast with clean, scalable code.',
     image: '/macbook.png',
-    imagePos: { bottom: '-5%', right: '-7%', width: '68%', height: '60%' },
+    imagePos: { bottom: '-4%', right: '-5%', width: '56%', height: '48%' },
     imageScale: 1.0,
     link: '#contact'
   },
   {
     titleTop: 'Intelligent AI',
     titleBottom: 'Integrations',
-    description: 'Leveraging LLMs, voice AI, RAG/search systems, and automation where it gives a real competitive advantage.',
-    tags: ['LLM & RAG Systems', 'Voice AI Agents', 'Workflow Automation', 'Smart Search'],
+    description: 'Integrating LLMs, RAG search, voice AI agents, and automated smart workflows.',
     image: '/robot.png',
-    imagePos: { bottom: '0%', right: '0%', width: '55%', height: '55%' },
+    imagePos: { bottom: '-2%', right: '-2%', width: '48%', height: '48%' },
     imageScale: 1.0,
     link: '#contact'
   },
@@ -463,11 +459,15 @@ export default function ServicesSection() {
                     <h3
                       style={{
                         margin: '0 0 16px',
-                        fontSize: 'clamp(1.5rem, 2.8vw, 2rem)',
+                        fontSize: 'clamp(1.35rem, 2.4vw, 1.8rem)',
                         fontWeight: 700,
                         letterSpacing: '-0.04em',
-                        lineHeight: 1.05,
+                        lineHeight: 1.1,
                         fontFamily: FONT,
+                        minHeight: '4.8rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'flex-start',
                       }}
                     >
                       <span style={{ color: 'var(--text-primary)', display: 'block' }}>{service.titleTop}</span>
@@ -477,13 +477,14 @@ export default function ServicesSection() {
                     {/* Description */}
                     <p
                       style={{
-                        margin: '0 0 32px',
-                        fontSize: '0.9rem',
+                        margin: 0,
+                        fontSize: '0.85rem',
                         fontWeight: 400,
                         color: 'var(--text-secondary)',
-                        lineHeight: 1.6,
+                        lineHeight: 1.55,
                         fontFamily: FONT,
-                        maxWidth: '90%',
+                        maxWidth: '85%',
+                        minHeight: '4rem',
                       }}
                     >
                       {service.description}
