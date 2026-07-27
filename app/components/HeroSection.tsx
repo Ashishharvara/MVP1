@@ -99,8 +99,8 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
               variants={fadeUp(0.1)}
             >
               <h1 className="hero-heading hero-heading--left">
-                <span className="hero-heading__bold"><span className="silver-text">MVPDADDY</span></span>
-                <span className="hero-heading__light">Built for your <br />Growth<br /> with Clarity. </span>
+                <span className="hero-heading__bold"><span className="silver-text">MVP DADDY</span></span>
+                <span className="hero-heading__light">Product Studio <br />for Startups <br />built fast. </span>
               </h1>
             </m.div>
 
@@ -111,8 +111,8 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
               variants={fadeUp(0.25)}
             >
               <h2 className="hero-heading hero-heading--right">
-                <span className="hero-heading__bold"><span className="silver-text">Digital Agency</span></span>
-                <span className="hero-heading__light">Engineered <br /> to Rank. <br /> Built to Win.</span>
+                <span className="hero-heading__bold"><span className="silver-text">Ship v1 Faster</span></span>
+                <span className="hero-heading__light">Validate <br /> Smarter. <br /> Scale Fast.</span>
               </h2>
             </m.div>
           </div>
@@ -125,7 +125,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
               animate="visible"
               variants={fadeUp(0.4)}
             >
-              <span className="silver-text">Web development, SEO &amp; AI that turns your website into a revenue engine.</span>
+              <span className="silver-text">We help startups turn ideas into real, working tech products fast — MVPs, rapid prototyping &amp; AI solutions.</span>
             </m.p>
 
             <m.p
@@ -134,7 +134,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
               animate="visible"
               variants={fadeUp(0.55)}
             >
-              <span className="silver-text">Direct communication, zero handoffs, and a founder personally invested in your results.</span>
+              <span className="silver-text">Combining speed, quality, and business understanding so founders don&apos;t waste time or runway.</span>
             </m.p>
           </div>
 
@@ -149,7 +149,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
               Contact us
             </RippleElement>
             <RippleElement as="a" href="#work" className="hero-cta hero-cta--outlined">
-              View our Work
+              View Our Work
             </RippleElement>
           </m.div>
         </div>
@@ -180,17 +180,17 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
             <m.div variants={fadeUp(0)} className="hero-fallback-overline">
               <div style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', position: 'absolute', inset: 0, zIndex: -1, borderRadius: 'inherit' }} />
               <span className="hero-fallback-overline-dot" />
-              MVPDADDY — Digital Agency
+              MVP DADDY — Product Studio
             </m.div>
 
             <m.h1 className="hero-fallback-heading" variants={fadeUp(0.15)}>
-              <span className="silver-text">Built for your Growth</span><br/>
-              Engineered to Rank.<br/>
-              Built to Win.
+              <span className="silver-text">Turn Ideas Into Working Tech</span><br/>
+              Ship v1 Faster.<br/>
+              Scale Fast.
             </m.h1>
 
             <m.div className="hero-fallback-sub" variants={fadeUp(0.3)}>
-              <p className="silver-text">Web development, SEO & AI that turns your website into a revenue engine. Direct communication, zero handoffs, and a founder personally invested in your results.</p>
+              <p className="silver-text">Building MVPs for early-stage startups, rapid prototyping, full-stack dev & AI solutions (RAG, Voice, Automation).</p>
             </m.div>
 
             <m.div className="hero-fallback-ctas" variants={fadeUp(0.45)}>
@@ -198,7 +198,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
                 Contact us
               </RippleElement>
               <RippleElement as="a" href="#work" className="hero-cta hero-cta--outlined">
-                View our Work
+                View Our Work
               </RippleElement>
             </m.div>
           </m.div>
@@ -227,7 +227,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
             className="hero-m-brand"
           >
             <span className="hero-m-brand-line" />
-            <span className="hero-m-brand-text">MVPDADDY</span>
+            <span className="hero-m-brand-text">MVP DADDY</span>
           </m.div>
 
           {/* Large editorial heading */}
@@ -237,11 +237,11 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
             animate="visible"
             variants={fadeUp(0.2)}
           >
-            We build
+            Turn ideas
             <br />
-            websites that
+            into real products
             <br />
-            <span className="hero-m-title-accent">win clients.</span>
+            <span className="hero-m-title-accent">fast.</span>
           </m.h1>
 
           {/* Value proposition */}
@@ -251,7 +251,7 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
             animate="visible"
             variants={fadeUp(0.35)}
           >
-            Web development, SEO & AI — engineered by one founder, delivered with zero handoffs.
+            Product studio helping founders ship v1 faster, validate smarter, and scale confidently.
           </m.p>
 
           {/* Glassmorphic service strip */}
@@ -264,12 +264,12 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
             <div style={{ backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', position: 'absolute', inset: 0, zIndex: -1, borderRadius: 'inherit' }} />
             <div className="hero-m-service-item">
               <span className="hero-m-service-dot hero-m-service-dot--blue" />
-              <span>Web Dev</span>
+              <span>MVP Build</span>
             </div>
             <div className="hero-m-service-sep" />
             <div className="hero-m-service-item">
               <span className="hero-m-service-dot hero-m-service-dot--green" />
-              <span>SEO & AEO</span>
+              <span>Full-Stack</span>
             </div>
             <div className="hero-m-service-sep" />
             <div className="hero-m-service-item">

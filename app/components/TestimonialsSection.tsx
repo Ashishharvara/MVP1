@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
         className="testimonials-section"
         initial="hidden"
         whileInView="visible"
-        viewport={{ amount: 0.8, once: true }}
+        viewport={{ amount: 0.1, once: true }}
         onViewportEnter={() => setActiveIndex(0)}
         style={{
           background: 'var(--bg-secondary)', // Reverted to original dark background in dark mode, matches About Us in light mode

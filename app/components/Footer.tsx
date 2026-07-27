@@ -1,27 +1,42 @@
 'use client';
 
-import { Linkedin, Instagram, Twitter } from 'lucide-react';
+import { Linkedin, Instagram, Twitter, Mail, Phone, Github } from 'lucide-react';
 import { AnimatedText } from '@/components/ui/animated-text';
 
 const footerLinks = {
   Services: [
-    { label: 'Web Development', href: '#services' },
+    { label: 'Product Strategy', href: '#services' },
+    { label: 'UX/UI Design', href: '#services' },
+    { label: 'MVP & Full-Stack', href: '#services' },
     { label: 'AI Integrations', href: '#services' },
-    { label: 'Digital Presence', href: '#services' },
   ],
   Company: [
-    { label: 'About', href: '#about' },
-    { label: 'Our Work', href: '#work' },
-    { label: 'Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
-  ],
-  Connect: [
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Email Us', href: 'mailto:ashishharavara111@gmail.com' },
-    { label: 'Call Us', href: 'tel:8866569380' },
-    { label: 'Instagram', href: '#' },
+    { label: 'Who We Are', href: '#about' },
+    { label: 'Recent Projects', href: '#work' },
+    { label: 'What We Offer', href: '#services' },
+    { label: 'Contact Us', href: '#contact' },
   ],
 };
+
+const founders = [
+  {
+    name: 'Gaurav Krishna Gaali',
+    links: [
+      { icon: Mail, href: 'mailto:gaurav.krishna@mvpdaddy.com', label: 'Email Gaurav' },
+      { icon: Phone, href: 'tel:+918500190719', label: 'Call Gaurav' },
+      { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn', target: '_blank' },
+      { icon: Github, href: 'https://github.com/Gaurav-Krishna-Gaali', label: 'GitHub', target: '_blank' },
+    ],
+  },
+  {
+    name: 'Satya Aravind Pandavula',
+    links: [
+      { icon: Mail, href: 'mailto:satya.aravind@mvpdaddy.com', label: 'Email Satya' },
+      { icon: Phone, href: 'tel:+918639259265', label: 'Call Satya' },
+      { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn', target: '_blank' },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
@@ -59,9 +74,9 @@ export default function Footer() {
               marginBottom: '12px',
             }}
           >
-            Based in Pune.
+            MVP Daddy
             <br />
-            Working globally.
+            Product Studio.
           </p>
           <p
             style={{
@@ -71,9 +86,9 @@ export default function Footer() {
               marginBottom: '24px',
             }}
           >
-            Web development, AI integrations, and
+            Helping startups turn ideas into real,
             <br />
-            digital presence for growing businesses.
+            working tech products fast.
           </p>
           {/* Social icons */}
           <div className="flex items-center gap-6" style={{ color: 'var(--text-primary)' }}>
@@ -110,7 +125,7 @@ export default function Footer() {
               >
                 {category}
               </h4>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', padding: 0, margin: 0 }}>
                 {links.map((link) => (
                   <li key={link.label}>
                     <a
@@ -135,6 +150,64 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Connect Column with Founders' Name and Icon Rows */}
+          <div>
+            <h4
+              style={{
+                fontSize: 'var(--text-sm)',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
+                marginBottom: '20px',
+                letterSpacing: '-0.01em',
+              }}
+            >
+              Connect
+            </h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {founders.map((founder) => (
+                <div key={founder.name}>
+                  <p
+                    style={{
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                      color: 'var(--text-primary)',
+                      margin: '0 0 6px',
+                      letterSpacing: '-0.01em',
+                    }}
+                  >
+                    {founder.name}
+                  </p>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', color: 'var(--text-secondary)' }}>
+                    {founder.links.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          target={item.target}
+                          rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+                          title={item.label}
+                          aria-label={item.label}
+                          style={{ color: 'inherit', transition: 'color 0.2s ease, transform 0.2s ease', display: 'inline-flex' }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.color = 'var(--text-primary)';
+                            e.currentTarget.style.transform = 'scale(1.15)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.color = 'inherit';
+                            e.currentTarget.style.transform = 'scale(1)';
+                          }}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

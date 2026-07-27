@@ -98,9 +98,9 @@ export default function AboutSection() {
         >
           <p className="about-eyebrow">Who We Are</p>
           <h2 className="about-headline">
-            A development studio
+            MVP Daddy is a Product Studio
             <br />
-            <span className="about-headline__light">that moves at your speed.</span>
+            <span className="about-headline__light">helping startups turn ideas into real products fast.</span>
           </h2>
         </div>
 
@@ -115,7 +115,7 @@ export default function AboutSection() {
             }}
           >
             <p className="about-mission">
-              We build fast, modern websites, integrate AI into products, and help growing businesses stay visible online.
+              Our goal: help founders ship v1 faster, validate smarter, and scale confidently.
             </p>
           </div>
           <div
@@ -127,9 +127,47 @@ export default function AboutSection() {
             }}
           >
             <p className="about-description">
-              MVPDADDY is a web development and digital presence agency based in Pune, India — working with clients across the US, India, and beyond. We work with startup founders who need a technical partner that ships fast, and business owners who need a professional online presence without the cost of a large agency.
+              We combine speed, high-quality execution, user experience, and business understanding so early-stage founders don&apos;t waste time or runway. From rapid prototypes to production-grade AI platforms, we partner directly with founders to execute their vision.
             </p>
           </div>
+        </div>
+
+        {/* ── Specialisations Cards ── */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '20px',
+            marginBottom: '48px',
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+            transition: 'all 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+          }}
+        >
+          {[
+            { title: 'MVP Building', desc: 'Building MVPs for early-stage startups from 0 to 1.' },
+            { title: 'Rapid Prototyping', desc: 'Rapid prototyping and fast product validation loops.' },
+            { title: 'Full-Stack & Product', desc: 'Full-stack development coupled with product management.' },
+            { title: 'AI-Powered Solutions', desc: 'RAG, Voice Interfaces, and custom AI Agent Automations.' },
+          ].map((item, idx) => (
+            <div
+              key={idx}
+              style={{
+                padding: '24px',
+                borderRadius: '16px',
+                background: 'var(--card-bg, rgba(255,255,255,0.03))',
+                border: '1px solid var(--border-color)',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              <h4 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                {item.title}
+              </h4>
+              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                {item.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
         {/* ── Thin Divider ── */}
@@ -166,12 +204,12 @@ export default function AboutSection() {
           }}
         >
           <p className="about-pullquote">
-            No bloated teams. No unnecessary meetings.<br />
-            Just clean work, direct communication,<br />
-            and delivery you can depend on.
+            Have an idea? We&apos;ll turn it into a product users love, fast.<br />
+            Whether you&apos;re validating your first customers or scaling to the next stage,<br />
+            we&apos;re ready to partner with you.
           </p>
           <div className="about-cta-row">
-            <span className="about-location">Based in Pune · Working globally</span>
+            <span className="about-location">Product Studio · Partnering Globally</span>
             <RippleElement as="a" href="#contact" className="btn-primary">
               Work With Us
               <svg

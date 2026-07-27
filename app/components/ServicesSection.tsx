@@ -16,18 +16,30 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
    ═══════════════════════════════════════════════════════════════ */
 const services = [
   {
-    titleTop: 'SEO & AEO',
-    titleBottom: 'Optimization',
-    description: 'Data-driven search engine & AI optimisation, putting your business where buyers look.',
+    titleTop: 'Product Strategy',
+    titleBottom: '& Roadmapping',
+    description: 'Clarifying the problem, defining user journeys, deciding what to build first, and helping to define GTM.',
+    tags: ['Problem Definition', 'User Journeys', 'MVP Scope', 'GTM Strategy'],
     image: '/magnifying-glass.png',
     imagePos: { bottom: '-2%', right: '-2%', width: '55%', height: '55%' },
     imageScale: 1.35,
     link: '#contact'
   },
   {
-    titleTop: 'Premium web',
-    titleBottom: 'development',
-    description: 'Fast, modern websites built with Next.js. Clean, production ready code.',
+    titleTop: 'UX / UI',
+    titleBottom: 'Design',
+    description: 'Creating intuitive, high-fidelity designs, user research, wireframes, design systems & micro-interactions.',
+    tags: ['User Research', 'Wireframing', 'Interactive Prototypes', 'Design Systems'],
+    image: '/ui-ux-3d.png',
+    imagePos: { bottom: '0%', right: '-2%', width: '58%', height: '58%' },
+    imageScale: 1.1,
+    link: '#contact'
+  },
+  {
+    titleTop: 'MVP & Full-Stack',
+    titleBottom: 'Development',
+    description: 'Shipping a solid V1 in weeks; scalable architecture, clean code, and rapid iteration based on real feedback.',
+    tags: ['Fast V1 Delivery', 'Scalable Code', 'Web & Mobile Apps', 'Rapid Iterations'],
     image: '/macbook.png',
     imagePos: { bottom: '-5%', right: '-7%', width: '68%', height: '60%' },
     imageScale: 1.0,
@@ -35,8 +47,9 @@ const services = [
   },
   {
     titleTop: 'Intelligent AI',
-    titleBottom: 'integrations',
-    description: 'Automate workflows & scale effortlessly with custom LLM pipelines and smart agents.',
+    titleBottom: 'Integrations',
+    description: 'Leveraging LLMs, voice AI, RAG/search systems, and automation where it gives a real competitive advantage.',
+    tags: ['LLM & RAG Systems', 'Voice AI Agents', 'Workflow Automation', 'Smart Search'],
     image: '/robot.png',
     imagePos: { bottom: '0%', right: '0%', width: '55%', height: '55%' },
     imageScale: 1.0,
@@ -55,15 +68,17 @@ interface CardPosition {
 }
 
 const STACKED: CardPosition[] = [
-  { x: '-6%', y: '12px', rotate: '-8deg', zIndex: 2 },  // Left (behind)
-  { x: '0%', y: '0px', rotate: '0deg', zIndex: 3 },  // Center (top)
-  { x: '6%', y: '12px', rotate: '8deg', zIndex: 1 },  // Right (behind)
+  { x: '-9%', y: '16px', rotate: '-10deg', zIndex: 1 },
+  { x: '-3%', y: '8px', rotate: '-4deg', zIndex: 2 },
+  { x: '3%', y: '0px', rotate: '4deg', zIndex: 4 },
+  { x: '9%', y: '16px', rotate: '10deg', zIndex: 3 },
 ];
 
 const SPREAD: CardPosition[] = [
-  { x: 'calc(-100% - 16px)', y: '0px', rotate: '0deg', zIndex: 2 },
-  { x: '0%', y: '0px', rotate: '0deg', zIndex: 3 },
-  { x: 'calc(100% + 16px)', y: '0px', rotate: '0deg', zIndex: 1 },
+  { x: 'calc(-150% - 24px)', y: '0px', rotate: '0deg', zIndex: 1 },
+  { x: 'calc(-50% - 8px)', y: '0px', rotate: '0deg', zIndex: 2 },
+  { x: 'calc(50% + 8px)', y: '0px', rotate: '0deg', zIndex: 3 },
+  { x: 'calc(150% + 24px)', y: '0px', rotate: '0deg', zIndex: 4 },
 ];
 
 /* ═══════════════════════════════════════════════════════════════
@@ -132,7 +147,7 @@ export default function ServicesSection() {
         /* ── Individual card shell ── */
         .service-card-shell {
           position: absolute;
-          width: min(370px, 33vw);
+          width: min(290px, 23vw);
           height: clamp(340px, 40vh, 440px);
           border-radius: 36px;
           padding: 8px;
@@ -147,6 +162,7 @@ export default function ServicesSection() {
         .service-card-shell:nth-child(1) { transition-delay: 60ms; }
         .service-card-shell:nth-child(2) { transition-delay: 0ms; }
         .service-card-shell:nth-child(3) { transition-delay: 120ms; }
+        .service-card-shell:nth-child(4) { transition-delay: 180ms; }
 
         /* ── Outer Shell background — light mode ── */
         .service-card-shell {
@@ -472,16 +488,6 @@ export default function ServicesSection() {
                     >
                       {service.description}
                     </p>
-
-                    {/* Learn More Button */}
-                    <a href={service.link} className="learn-more-btn" style={{ textDecoration: 'none' }}>
-                      <div className="learn-more-icon">
-                        <ArrowUpRight size={18} strokeWidth={2.5} />
-                      </div>
-                      <span className="learn-more-text">
-                        Learn More
-                      </span>
-                    </a>
                   </div>
 
                   {/* Large Icon Image Layer */}

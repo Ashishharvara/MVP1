@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { m } from 'framer-motion';
+import { Mail, Phone, Linkedin, Github, ArrowUpRight } from 'lucide-react';
 import { RippleElement } from '@/components/ui/ripple-element';
 
 const steps = [
@@ -128,7 +129,7 @@ export default function ContactSection() {
       id="contact"
       initial="hidden"
       whileInView="visible"
-      viewport={{ amount: 0.7, once: true }}
+      viewport={{ amount: 0.1, once: true }}
       style={{
         background: 'var(--bg-primary)',
         position: 'relative',
@@ -165,14 +166,13 @@ export default function ContactSection() {
               marginBottom: '16px',
             }}
           >
-            Get Started
+            Let&apos;s Build Together
           </p>
           <h2 className="section-heading" style={{ marginBottom: '16px' }}>
-            Contact Us
+            Turn Your Idea Into Reality
           </h2>
-          <p className="section-subtext" style={{ margin: '0 auto' }}>
-            Ready to bring your vision to life? Tell us about your project
-            and we&apos;ll get back to you within 24 hours.
+          <p className="section-subtext" style={{ margin: '0 auto', maxWidth: '580px' }}>
+            Have an idea? We&apos;ll turn it into a product users love, fast. Whether you&apos;re validating your first customers or scaling to the next stage, we&apos;re ready to partner with you.
           </p>
         </m.div>
 
@@ -679,6 +679,7 @@ export default function ContactSection() {
             </m.div>
           )}
         </m.div>
+
       </div>
 
       <style jsx>{`

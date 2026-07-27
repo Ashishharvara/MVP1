@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
     const mailOptions = {
       from: process.env.EMAIL_USER,
-      to: 'ashishharavara111@gmail.com',
+      to: 'gaurav.krishna@mvpdaddy.com, satya.aravind@mvpdaddy.com',
       replyTo: email,
       subject: `New Contact Submission from ${name}`,
       text: `

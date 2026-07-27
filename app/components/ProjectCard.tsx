@@ -94,6 +94,8 @@ export default memo(function ProjectCard({
 
   return (
     <m.article
+      initial={{ y: 0 }}
+      animate={{ y: 0 }}
       whileHover={{ y: -8, scale: 1.004 }}
       transition={hoverTransition}
       className={styles.root}
