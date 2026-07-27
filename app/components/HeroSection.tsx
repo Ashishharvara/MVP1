@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { m } from 'framer-motion';
 import { SplineScene } from '@/components/ui/SplineScene';
@@ -31,31 +32,8 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
     const checkDevice = () => {
       const mobile = window.innerWidth <= 768;
       setIsMobile(mobile);
-
-      let lowEnd = forceLowEnd;
-      if (!lowEnd && !mobile && typeof navigator !== 'undefined') {
-        const cores = navigator.hardwareConcurrency || 4;
-        const memory = (navigator as any).deviceMemory || 4;
-        const connection = (navigator as any).connection;
-        const isSaveData = connection && connection.saveData;
-        const isSlowNetwork = connection && (connection.effectiveType === '3g' || connection.effectiveType === '2g');
-        const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
-        // Refined device capability check:
-        // Only classify as "Low End" if hardware is strictly weak (low cores AND low RAM),
-        // or if there are explicit network/user preference constraints.
-        // This ensures Gaming Laptops and MacBooks are treated as High End even if the browser restricts certain data.
-        const hardwareRestricted = cores < 4 && memory < 8;
-        
-        if (hardwareRestricted || isSaveData || isSlowNetwork || isReducedMotion) {
-          lowEnd = true;
-        }
-      }
-      setIsLowEndDevice(lowEnd);
-
-      if (mobile || lowEnd) {
-        setSplineReady(true);
-      }
+      setIsLowEndDevice(forceLowEnd);
+      setSplineReady(true);
     };
     checkDevice();
     window.addEventListener('resize', checkDevice);
@@ -68,22 +46,39 @@ export default function HeroSection({ forceLowEnd = false }: HeroSectionProps) {
       {/* ── Radial atmospheric glow ── */}
       <div className="hero-glow" />
 
-      {/* ── Spline Robot — full screen (Desktop) OR premium gradient (Mobile) ── */}
+      {/* ── Spline 3D Robot (Desktop) + 3D Robot Image (Mobile / Fallback) ── */}
       <div className="hero-robot-wrap">
         {isMounted && !isMobile && !isLowEndDevice ? (
           <SplineScene
             scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
             className="hero-spline"
           />
-        ) : (isMobile || isLowEndDevice) ? (
+        ) : (
           <div className="hero-mobile-bg">
-            {/* Subtle animated gradient mesh */}
             <div className="hero-mobile-mesh" />
-            {/* Decorative accent lines */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: 'min(380px, 80vw)',
+                height: 'min(380px, 80vw)',
+                opacity: 0.9,
+              }}
+            >
+              <Image
+                src="/robot.png"
+                alt="MVP Daddy 3D Robot"
+                fill
+                priority
+                style={{ objectFit: 'contain' }}
+              />
+            </div>
             <div className="hero-accent-line hero-accent-1" />
             <div className="hero-accent-line hero-accent-2" />
           </div>
-        ) : null}
+        )}
         <div className="hero-robot-overlay" />
       </div>
 
